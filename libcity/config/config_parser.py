@@ -124,12 +124,12 @@ class ConfigParser(object):
                         self.config[key] = x[key]
 
     def _init_device(self):
-        use_gpu = self.config.get('gpu', True)
+        use_cuda = self.config.get('gpu', True) and torch.cuda.is_available()
         gpu_id = self.config.get('gpu_id', 0)
-        if use_gpu:
+        if use_cuda:
             torch.cuda.set_device(gpu_id)
         self.config['device'] = torch.device(
-            "cuda:%d" % gpu_id if torch.cuda.is_available() and use_gpu else "cpu")
+            "cuda:%d" % gpu_id if use_cuda else "cpu")
 
     def get(self, key, default=None):
         return self.config.get(key, default)
